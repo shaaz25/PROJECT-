@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        .result {
+            margin-top: 20px;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .car {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚗 Car Recommendation</h1>
+
+    <label>Budget</label>
+    <select id="budget">
+        <option value="low">Below $15,000</option>
+        <option value="medium">$15,000 - $30,000</option>
+        <option value="high">Above $30,000</option>
+    </select>
+
+    <label>Fuel Type</label>
+    <select id="fuel">
+        <option value="petrol">Petrol</option>
+        <option value="diesel">Diesel</option>
+        <option value="electric">Electric</option>
+    </select>
+
+    <label>Usage</label>
+    <select id="usage">
+        <option value="city">City</option>
+        <option value="family">Family</option>
+        <option value="luxury">Luxury</option>
+        <option value="offroad">Off-road</option>
+    </select>
+
+    <button onclick="recommendCar()">Get Recommendation</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    const cars = [
+        { name: "Toyota Corolla", budget: "medium", fuel: "petrol", usage: "family" },
+        { name: "Honda Civic", budget: "medium", fuel: "petrol", usage: "city" },
+        { name: "Tesla Model 3", budget: "high", fuel: "electric", usage: "luxury" },
+        { name: "Ford F-150", budget: "high", fuel: "diesel", usage: "offroad" },
+        { name: "Hyundai i10", budget: "low", fuel: "petrol", usage: "city" },
+        { name: "Nissan Leaf", budget: "medium", fuel: "electric", usage: "city" }
+    ];
+
+    function recommendCar() {
+        const budget = document.getElementById("budget").value;
+        const fuel = document.getElementById("fuel").value;
+        const usage = document.getElementById("usage").value;
+
+        const resultDiv = document.getElementById("result");
+        resultDiv.innerHTML = "";
+
+        const recommended = cars.filter(car =>
+            car.budget === budget &&
+            car.fuel === fuel &&
+            car.usage === usage
+        );
+
+        if (recommended.length === 0) {
+            resultDiv.innerHTML = "❌ No cars found matching your preferences.";
+        } else {
+            recommended.forEach(car => {
+                resultDiv.innerHTML += `<div class="car">✅ ${car.name}</div>`;
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
